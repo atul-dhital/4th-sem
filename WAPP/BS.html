@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Full Example with Explanations</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">BootstrapDemo</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Main Container -->
+<div class="container">
+    <h1 class="text-center mb-4">Welcome to Bootstrap Basics</h1>
+
+    <p class="text-center text-muted">
+        <strong>Container:</strong> A container in Bootstrap centers your content and provides padding on both sides.<br>
+        It helps your layout look good on all screen sizes.
+    </p>
+
+    <!-- Alert -->
+    <div class="alert alert-success text-center" role="alert">
+        <strong>Alert:</strong> Bootstrap Alerts are used to show important messages or notifications.
+    </div>
+
+    <!-- Grid System -->
+    <h2 class="text-center mb-4">Bootstrap Grid System Example</h2>
+
+    <p class="text-center text-muted">
+        <strong>Row:</strong> Rows are horizontal groups of columns. They must be placed inside a container.<br>
+        <strong>Columns:</strong> Columns make responsive layouts. Here we use 3 columns each taking 4/12 space on medium devices (col-md-4).
+    </p>
+
+    <div class="row mb-4">
+        <!-- Column 1 -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1wTU8Q.img?w=1920&h=1080&q=60&m=2&f=jpg" class="card-img-top" alt="Placeholder Image">
+                <div class="card-body">
+                    <h5 class="card-title">Card 1</h5>
+                    <p class="card-text">This is a Bootstrap Card. Cards hold images, text, and links together in a flexible box.</p>
+                    <a href="#" class="btn btn-primary">Read more</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1wTU8Q.img?w=1920&h=1080&q=60&m=2&f=jpg" class="card-img-top" alt="Placeholder Image">
+                <div class="card-body">
+                    <h5 class="card-title">Card 2</h5>
+                    <p class="card-text">Cards are a simple way to organize related information with image, title, and text.</p>
+                    <a href="#" class="btn btn-success">Learn more</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1wTU8Q.img?w=1920&h=1080&q=60&m=2&f=jpg" class="card-img-top" alt="Placeholder Image">
+                <div class="card-body">
+                    <h5 class="card-title">Card 3</h5>
+                    <p class="card-text">Cards can have buttons, links, lists, headers, footers — very flexible!</p>
+                    <a href="#" class="btn btn-danger">Explore</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Form Example -->
+    <h2 class="text-center mb-4">Contact Form Example</h2>
+
+    <p class="text-center text-muted">
+        <strong>Forms:</strong> Forms are used to collect user input. Bootstrap makes forms responsive and stylish automatically.
+    </p>
+
+    <form>
+        <div class="mb-3">
+            <label for="exampleInputName" class="form-label">Name</label>
+            <input type="text" class="form-control" id="exampleInputName" placeholder="Enter your name">
+        </div>
+        <div class="mb-3">
+            <label for="exampleInputEmail" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="exampleInputEmail" placeholder="Enter your email">
+        </div>
+        <div class="mb-3">
+            <label for="exampleTextarea" class="form-label">Message</label>
+            <textarea class="form-control" id="exampleTextarea" rows="3" placeholder="Your message"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+
+    <!-- Footer -->
+    <footer class="mt-5 p-3 text-center bg-light">
+        <p class="text-muted mb-0">
+            <strong>Footer:</strong> A footer usually contains copyright or contact information.
+        </p>
+        &copy; 2023 BootstrapDemo. All rights reserved to Atul.
+    </footer>
+</div>
+
+<!-- Bootstrap JavaScript Bundle (includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

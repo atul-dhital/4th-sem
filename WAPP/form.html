@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: #f0f4f8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      .form-container {
+        background: white;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        color: #333;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"] {
+        width: 100%;
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 0.5rem;
+        transition: border-color 0.3s ease;
+      }
+
+      input:focus {
+        border-color: #007bff;
+        outline: none;
+      }
+
+      button {
+        width: 100%;
+        padding: 0.75rem;
+        border: none;
+        border-radius: 0.5rem;
+        background: #007bff;
+        color: white;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+
+      button:hover {
+        background: #0056b3;
+      }
+
+      .toggle {
+        text-align: center;
+        margin-top: 1rem;
+        color: #555;
+      }
+
+      .toggle a {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .toggle a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container" id="formContainer">
+      <h2 id="formTitle">Login</h2>
+      <form id="authForm" action="/basic.html" method="POST">
+        <div id="nameField" style="display: none">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" />
+        </div>
+
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="you@example.com"
+          required
+        />
+
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="********"
+          required
+        />
+
+        <button type="submit" id="submitBtn">Login</button>
+
+        <div class="toggle">
+          <span id="toggleText">Don't have an account?</span>
+          <a href="#" id="toggleLink">Sign Up</a>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      const formTitle = document.getElementById("formTitle");
+      const nameField = document.getElementById("nameField");
+      const submitBtn = document.getElementById("submitBtn");
+      const toggleText = document.getElementById("toggleText");
+      const toggleLink = document.getElementById("toggleLink");
+
+      let isLogin = true;
+
+      toggleLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        isLogin = !isLogin;
+
+        formTitle.textContent = isLogin ? "Login" : "Sign Up";
+        nameField.style.display = isLogin ? "none" : "block";
+        submitBtn.textContent = isLogin ? "Login" : "Sign Up";
+        toggleText.textContent = isLogin
+          ? "Don't have an account?"
+          : "Already have an account?";
+        toggleLink.textContent = isLogin ? "Sign Up" : "Login";
+        document.title = isLogin ? "Login" : "Sign Up";
+        document.body.style.backgroundColor = isLogin ? "#f0f4f8" : "#e0f7fa";
+        document.body.style.transition = "background-color 0.3s ease";
+      });
+    </script>
+  </body>
+</html>

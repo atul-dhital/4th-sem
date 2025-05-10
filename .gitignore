@@ -1,0 +1,7 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/WAPP/C#/First app/.vs/First app
+/WAPP/C#/First app/ConsoleApp1/bin/Debug/net9.0
+/WAPP/C#/First app/ConsoleApp1/obj

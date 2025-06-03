@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="login.aspx.cs" Inherits="demo.login" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="register.aspx.cs" Inherits="demo.WebForm1" %>
 
 <!DOCTYPE html>
 
@@ -8,7 +8,10 @@
 </head>
 <body>
     <form id="form1" runat="server">
-        <div>
+        <div class="container">
+   <%--     registration form --%>
+       
+
         </div>
     </form>
 </body>

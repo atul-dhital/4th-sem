@@ -8,7 +8,7 @@ namespace demo
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            string connectionString = "Data Source=localhost;Initial Catalog=demoDatabase;Integrated Security=True";
+            string connectionString = "Data Source=ATUL\\SQLEXPRESS;Initial Catalog=demoDatabase;Integrated Security=True";
             using (var connection = new SqlConnection(connectionString))
             {
                 try

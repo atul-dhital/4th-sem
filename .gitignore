@@ -8,3 +8,12 @@
 /WAPP/console app/.vs
 /WAPP/console app/.vs
 .vs/
+/WAPP/WebForm/learn/demo/demo/bin
+/WAPP/WebForm/learn/demo/demo/obj/Debug/build.force
+/WAPP/WebForm/learn/demo/demo/obj/Debug/demo.csproj.AssemblyReference.cache
+*.cache
+*.txt
+*.Up2Date
+*.dll
+*.pdb
+/WAPP/WebForm/learn/demo/demo/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache

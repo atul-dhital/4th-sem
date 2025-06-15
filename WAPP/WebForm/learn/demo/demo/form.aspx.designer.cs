@@ -11,7 +11,7 @@ namespace demo
 {
 
 
-    public partial class Form
+    public partial class WebForm3
     {
 
         /// <summary>

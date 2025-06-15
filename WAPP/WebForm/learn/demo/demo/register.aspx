@@ -14,6 +14,12 @@
             <asp:Label ID="lblPassword" runat="server" Text="Password:" AssociatedControlID="txtPassword" />
             <asp:TextBox ID="txtPassword" runat="server" TextMode="Password" />
             <br />
+            <asp:Label ID="lblRole" runat="server" Text="Role:" AssociatedControlID="ddlRole" />
+            <asp:DropDownList ID="ddlRole" runat="server">
+                <asp:ListItem Text="User" Value="User" />
+                <asp:ListItem Text="Admin" Value="Admin" />
+            </asp:DropDownList>
+            <br />
             <asp:Button ID="btnRegister" runat="server" Text="Register" OnClick="btnRegister_Click" />
             <br />
             <asp:Label ID="lblMessage" runat="server" ForeColor="Red" />

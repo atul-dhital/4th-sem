@@ -1,0 +1,36 @@
+{
+  "name": "apa-citation-addin",
+  "version": "1.0.0",
+  "description": "APA 7 Citation Generator for Microsoft Word",
+  "scripts": {
+    "start": "webpack serve --mode development",
+    "build": "webpack --mode production",
+    "configure": "office-addin-manifest validate"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@citation-js/core": "^0.6.0",
+    "@citation-js/plugin-doi": "^0.6.0",
+    "@citation-js/plugin-isbn": "^0.6.0",
+    "axios": "^1.6.2",
+    "office-addin-manifest": "^1.7.7",
+    "core-js": "^3.25.0",
+    "regenerator-runtime": "^0.13.9"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.20.0",
+    "@babel/preset-env": "^7.20.0",
+    "babel-loader": "^9.1.0",
+    "copy-webpack-plugin": "^11.0.0",
+    "css-loader": "^6.7.1",
+    "html-webpack-plugin": "^5.5.0",
+    "style-loader": "^3.3.1",
+    "webpack": "^5.75.0",
+    "webpack-cli": "^5.0.1",
+    "webpack-dev-server": "^4.11.1"
+  },
+  "browserslist": [
+    "ie 11"
+  ]
+}

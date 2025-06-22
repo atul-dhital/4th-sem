@@ -1,0 +1,103 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f8f9fa;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+.card {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background-color: #f1f8ff;
+    font-weight: 600;
+    padding: 12px 15px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.btn {
+    border-radius: 4px;
+    font-weight: 500;
+    padding: 8px 16px;
+}
+
+.btn-primary {
+    background-color: #0078d4;
+    border-color: #0078d4;
+}
+
+.btn-primary:hover {
+    background-color: #106ebe;
+    border-color: #106ebe;
+}
+
+.btn-success {
+    background-color: #107c10;
+    border-color: #107c10;
+}
+
+.btn-success:hover {
+    background-color: #0e6b0e;
+    border-color: #0e6b0e;
+}
+
+#citation-results {
+    max-height: 400px;
+    overflow-y: auto;
+    margin: 15px 0;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 10px;
+}
+
+.citation-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: flex-start;
+}
+
+.citation-item:last-child {
+    border-bottom: none;
+}
+
+.citation-checkbox {
+    margin-right: 10px;
+    margin-top: 5px;
+}
+
+.citation-content {
+    flex: 1;
+}
+
+.similar-text {
+    background-color: #fff3cd;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    font-style: italic;
+}
+
+.source-info {
+    font-size: 0.9em;
+    color: #6c757d;
+}
+
+.progress {
+    height: 20px;
+    border-radius: 4px;
+}
+
+.progress-bar {
+    background-color: #0078d4;
+}

@@ -1,4 +1,4 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="fomr.aspx.cs" Inherits="demo.WebForm2" %>
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="fomr.aspx.cs" Inherits="demo.FomrPage" %>
 
 <!DOCTYPE html>
 

@@ -10,10 +10,10 @@ namespace demo
         {
             if (!IsPostBack)
             {
-                if (User.Identity.IsAuthenticated)
+                if (Page.User.Identity.IsAuthenticated)
                 {
-                    string username = User.Identity.Name;
-                    string role = ((FormsIdentity)User.Identity).Ticket.UserData;
+                    string username = Page.User.Identity.Name;
+                    string role = ((FormsIdentity)Page.User.Identity).Ticket.UserData;
 
                     lblUserName.Text = username;
                     lblUserRole.Text = role;

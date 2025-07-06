@@ -1,5 +1,7 @@
 using System;
+using System.Configuration;
 using System.Data.SqlClient;
+using System.Web;
 using System.Web.UI;
 using System.Web.Security;
 
@@ -7,6 +9,9 @@ namespace demo
 {
     public partial class Login : Page
     {
+        // Use centralized connection string from Web.config
+        //private readonly string connectionString = ConfigurationManager.ConnectionStrings["DemoProjectDB"].ConnectionString;
+
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -15,7 +20,7 @@ namespace demo
                 lblMessage.Text = string.Empty;
 
                 // If user is already logged in, redirect to appropriate dashboard
-                if (User.Identity.IsAuthenticated)
+                if (Page.User.Identity.IsAuthenticated)
                 {
                     RedirectToDashboard();
                 }
@@ -29,18 +34,31 @@ namespace demo
                 return;
             }
 
-            string connectionString = "Data Source=ATUL\\SQLEXPRESS;Initial Catalog=demo_project;Integrated Security=True";
             string username = txtUsername.Text.Trim();
             string password = txtPassword.Text.Trim();
 
-            using (var connection = new SqlConnection(connectionString))
+            // Temporary simple login for testing
+            if (username == "admin" && password == "admin")
+            {
+                lblMessage.Text = "Login successful! (Temporary test mode)";
+                lblMessage.ForeColor = System.Drawing.Color.Green;
+                return;
+            }
+            else
+            {
+                lblMessage.Text = "Invalid username or password. Try admin/admin for test.";
+                lblMessage.ForeColor = System.Drawing.Color.Red;
+                return;
+            }
+
+            /*using (var connection = new SqlConnection(connectionString))
             {
                 try
                 {
                     connection.Open();
 
-                    // Get user details including role
-                    string query = "SELECT UserID, Username, Password, Role FROM UsersR WHERE Username = @Username";
+                    // Get user details including role (improved query with IsActive check)
+                    string query = "SELECT UserID, Username, Password, Role FROM UsersR WHERE Username = @Username AND IsActive = 1";
                     using (var command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@Username", username);
@@ -73,9 +91,17 @@ namespace demo
                                     HttpCookie authCookie = new HttpCookie(FormsAuthentication.FormsCookieName, encryptedTicket);
                                     Response.Cookies.Add(authCookie);
 
+                                    // Log successful login
+                                    LogUserAction("LOGIN", userId, $"User {username} logged in successfully");
+
                                     // Redirect to appropriate dashboard
                                     RedirectToDashboard(role);
                                     return;
+                                }
+                                else
+                                {
+                                    // Log failed login attempt
+                                    LogUserAction("LOGIN_FAILED", userId, $"Failed login attempt for user {username}");
                                 }
                             }
                         }
@@ -103,12 +129,12 @@ namespace demo
 
         private void RedirectToDashboard(string role = null)
         {
-            if (role == null)
+            if (role == null && Page.User.Identity.IsAuthenticated)
             {
-                role = ((FormsIdentity)User.Identity).Ticket.UserData;
+                role = ((FormsIdentity)Page.User.Identity).Ticket.UserData;
             }
 
-            switch (role.ToLower())
+            switch (role?.ToLower())
             {
                 case "admin":
                     Response.Redirect("~/Admin/Dashboard.aspx");
@@ -122,9 +148,38 @@ namespace demo
                 case "member":
                     Response.Redirect("~/Member/Dashboard.aspx");
                     break;
+                case "user":
                 default:
-                    Response.Redirect("~/User/Dashboard.aspx");
+                    Response.Redirect("~/UserDashboard.aspx");
                     break;
+            }
+        }
+
+        private void LogUserAction(string operation, int userId, string details)
+        {
+            try
+            {
+                using (var connection = new SqlConnection(connectionString))
+                {
+                    connection.Open();
+                    string logQuery = @"INSERT INTO AuditLog (TableName, Operation, RecordID, UserID, NewValues, Timestamp) 
+                                      VALUES (@TableName, @Operation, @RecordID, @UserID, @NewValues, @Timestamp)";
+                    
+                    using (var command = new SqlCommand(logQuery, connection))
+                    {
+                        command.Parameters.AddWithValue("@TableName", "UsersR");
+                        command.Parameters.AddWithValue("@Operation", operation);
+                        command.Parameters.AddWithValue("@RecordID", userId);
+                        command.Parameters.AddWithValue("@UserID", userId);
+                        command.Parameters.AddWithValue("@NewValues", details);
+                        command.Parameters.AddWithValue("@Timestamp", DateTime.Now);
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch
+            {
+                // Log silently fails - don't break login process
             }
         }
     }

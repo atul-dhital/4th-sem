@@ -8,7 +8,7 @@
 <body>
     <form id="form1" runat="server">
         <div>
-            <asp:Label ID="label1" runat="server" CssClass="fLabel"></asp:Label>
+            <asp:Label ID="Label1" runat="server" CssClass="fLabel"></asp:Label>
         </div>
     </form>
 </body>

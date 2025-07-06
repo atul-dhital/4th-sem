@@ -9,7 +9,7 @@ using System.Web.UI.WebControls;
 
 namespace demo
 {
-    public partial class WebForm2 : System.Web.UI.Page
+    public partial class FomrPage : System.Web.UI.Page
     {
         private string txtTextBox1;
         private string txtText1;
